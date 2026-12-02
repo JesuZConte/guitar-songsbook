@@ -1,7 +1,7 @@
 # Día 23 — Nocturno Mode + Language Selector (EN/ES i18n)
 
 **Estado: COMPLETADO**
-**Commit:** aeca94a
+**Commit:** f9c61d3
 **Fecha:** 2026-04-23
 
 ---

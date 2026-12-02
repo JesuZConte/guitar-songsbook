@@ -48,7 +48,7 @@ Everything in this section is verified in the codebase.
 | Item | State (2026-11-26) |
 |------|--------------------|
 | Play Console track | **Closed testing** — recruiting 12 testers for 14 continuous days (required before production access) |
-| Latest uploaded bundle | **1.4.6 (versionCode 13)**, built from `45f1809`, sent to review 2026-11-26 |
+| Latest uploaded bundle | **1.4.6 (versionCode 13)**, built from `3632db7`, sent to review 2026-11-26 |
 | Repo `app/build.gradle.kts` | 1.4.6 (13). Next bundle = 1.4.7 (14) |
 
 ---
@@ -61,10 +61,10 @@ Everything in this section is verified in the codebase.
 | Parser fixes (also for pasted text): Spanish section labels → canonical keys, `[Intro] F Bb` split, chord padding past lyric end | `BracketParser.kt`, `OverUnderConverter.kt` | ADR-025 phase 1a |
 | `BrassButton` for the Save buttons | `ui/components/Brass.kt`, `AddSongScreen.kt`, `VersionEditorScreen.kt` | — |
 | GPL v3 `LICENSE`, SPDX headers, `NOTICE.md`, `THIRD_PARTY_NOTICES.md`, About screen license block | repo root, all `.kt` | [ADR-026](adr/ADR-026-license-compliance-and-scope.md) |
-| Song titles no longer sent to Analytics / Crashlytics (song ID only) | `AnalyticsHelper.kt` — `c1f9d9f` | — |
-| Ad & analytics consent (UMP) + Privacy options in Settings | `consent/` — `da12066` | [ADR-027](adr/ADR-027-ads-and-analytics-consent.md) |
-| Banner: test unit in debug, one `AdView` per Activity, created after the enter transition | `ads/`, `BannerAd.kt` — `7d94802`, `2ba990a` | ADR-016 implementation note |
-| Launch crash fix: consent started after `setContent` (UMP raced `installDecor`, ~1 in 8 cold starts; introduced by `da12066`, never shipped) | `MainActivity.kt` — `45f1809` | — |
+| Song titles no longer sent to Analytics / Crashlytics (song ID only) | `AnalyticsHelper.kt` — `a6ce054` | — |
+| Ad & analytics consent (UMP) + Privacy options in Settings | `consent/` — `67eaa67` | [ADR-027](adr/ADR-027-ads-and-analytics-consent.md) |
+| Banner: test unit in debug, one `AdView` per Activity, created after the enter transition | `ads/`, `BannerAd.kt` — `ddf43d2`, `aded475` | ADR-016 implementation note |
+| Launch crash fix: consent started after `setContent` (UMP raced `installDecor`, ~1 in 8 cold starts; introduced by `67eaa67`, never shipped) | `MainActivity.kt` — `3632db7` | — |
 
 ---
 
@@ -72,7 +72,7 @@ Everything in this section is verified in the codebase.
 
 | Change | File(s) |
 |--------|---------|
-| Open a `.json` song from outside the app (VIEW intent, read off the main thread) | `AndroidManifest.xml`, `MainActivity.kt` (`handleIncomingIntent`) — commits `493e83c` (its message says "add space between chords" but it does not touch chords; that fix shipped in 1.4.4) and `52ad60f` |
+| Open a `.json` song from outside the app (VIEW intent, read off the main thread) | `AndroidManifest.xml`, `MainActivity.kt` (`handleIncomingIntent`) — commits `686463b` (its message says "add space between chords" but it does not touch chords; that fix shipped in 1.4.4) and `84509e5` |
 | Edit-version routing: reader keeps the right version after reload | `ReaderViewModel.kt` (`resolveVersionIndexOnReload`), `SongReaderScreen.kt`, `ResolveVersionIndexOnReloadTest` |
 | Reader performance: per-page item composition, deferred pagination (Día 30 phases 0, 1, 3) | `SongContentComponents.kt`, `SongReaderScreen.kt` — [ADR-013](adr/ADR-013-render-then-measure-pagination.md), [PLAN_DIA30](PLAN_DIA30_COMPLETADO.md) |
 
@@ -91,7 +91,7 @@ See the full checklist in [ADR-026](adr/ADR-026-license-compliance-and-scope.md)
 | Data deletion page | ✓ Published (`sites/delete-data.html`), URL in the Data safety form |
 | Ad consent flow (Google UMP) for EEA/UK users | ✓ Implemented (ADR-027); GDPR message published in AdMob |
 | Play "Data safety" form vs. actual SDK behavior | ✓ Submitted 2026-11-25, matches the policy (answers in `PLAY_STORE_LISTING.md`) |
-| Third-party lyrics in git history (`5ea0339`, `81306c0`) | Open — rewrite history only if Luis decides |
+| Third-party lyrics in git history | ✓ Removed 2026-12-02: history rewritten with `git filter-repo`, GitHub repo deleted and recreated (old commits 404). See [PLAN_DIA33](PLAN_DIA33_COMPLETADO.md) |
 | Launcher icon rights (made in Canva) | Open — written confirmation + Canva terms |
 | Lyrics can travel in JSON backups shared between users | Open — add a notice on the share action |
 

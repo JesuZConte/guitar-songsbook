@@ -24,7 +24,7 @@ So a `.txt` import is mostly a **new entry point into an existing pipeline**, no
 
 ## Phase 0 results (2026-11-23)
 
-Samples (kept local only, git-ignored because one contains a commercial song's lyrics): `docs/songs/Camino de Luz.txt`, `docs/songs/Fading like a flower.txt`. Both were run through a faithful Python port of `OverUnderConverter.convert` + `BracketParser.parse` as of `6e09cd4`. It is a port, not the Kotlin code itself, so the findings must be reproduced as unit tests before fixing.
+Samples (kept local only, git-ignored because one contains a commercial song's lyrics): `docs/songs/Camino de Luz.txt`, `docs/songs/Fading like a flower.txt`. Both were run through a faithful Python port of `OverUnderConverter.convert` + `BracketParser.parse` as of `1fc0674`. It is a port, not the Kotlin code itself, so the findings must be reproduced as unit tests before fixing.
 
 **Good news:**
 - **Column alignment holds.** Chords sit at the right character over the lyric. The core risk that blocks ADR-024 does not apply here.

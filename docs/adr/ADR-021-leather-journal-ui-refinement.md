@@ -21,7 +21,7 @@ A detailed gap analysis was performed against the reference, and a set of implem
 
 ### 1. Typography: Merriweather retained for v1; Fraunces planned for a future pass
 
-The reference specifies Fraunces (Google Fonts) as the primary typeface. The v1.3.0 commit (`64cd960`) deliberately introduced Merriweather. Merriweather is a proven editorial serif that reads well at small sizes and in all lighting conditions the app targets (dark venues, outdoor glare). Fraunces is a more display-focused, quirky serif — appropriate for the wordmark and card titles, but requires validation at 11–13sp before a full commitment.
+The reference specifies Fraunces (Google Fonts) as the primary typeface. The v1.3.0 commit (`1ae4b29`) deliberately introduced Merriweather. Merriweather is a proven editorial serif that reads well at small sizes and in all lighting conditions the app targets (dark venues, outdoor glare). Fraunces is a more display-focused, quirky serif — appropriate for the wordmark and card titles, but requires validation at 11–13sp before a full commitment.
 
 **Decision:** Keep Merriweather for the entire v1 type system. Schedule Fraunces evaluation as a standalone typography pass in a future release. At that point, test both at all sizes and lighting conditions before adopting.
 

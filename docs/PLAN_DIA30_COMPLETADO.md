@@ -19,7 +19,7 @@
 ## 1. Diagnóstico
 
 ### Qué se revisó
-- Commit `81306c0` (fix colisión de acordes, ChordFormatter/ChordLine)
+- Commit `eedd197` (fix colisión de acordes, ChordFormatter/ChordLine)
 - Trabajo sin commitear (edit-version routing, import por VIEW intent, `resolveVersionIndexOnReload`)
 - Camino de renderizado del reader (`VirtualPagedSong`, ADR-013)
 - Capa de datos (`AssetSongRepository`, `SongDao`, Converters)

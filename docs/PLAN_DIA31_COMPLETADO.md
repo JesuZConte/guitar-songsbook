@@ -75,9 +75,9 @@ en vez de volverse gris. Verificado con capturas en el teléfono.
 
 ## Commits en `main` (sin push)
 
-`59e7049` ADR-024 · `f7ec92f` importación `.txt` + parser · `9757042` BrassButton ·
-`b600dac` versión 1.4.5 · `112c199` y `a852bda` `docs/songs` ignorada ·
-`004f275` LICENSE oficial + NOTICE + avisos · `fa8f9af` encabezados SPDX.
+`6048008` ADR-024 · `bc990a1` importación `.txt` + parser · `9c5267c` BrassButton ·
+`1cd6652` versión 1.4.5 · `7c7252b` y `14adf99` `docs/songs` ignorada ·
+`4b3c0cc` LICENSE oficial + NOTICE + avisos · `549da83` encabezados SPDX.
 
 **Sin commitear al cerrar este documento:** fix de Analytics, `PRIVACY_POLICY.md`,
 `STATUS.md`, cierre de `PLAN_DIA30`, este plan, actualización de ADR-026 y
@@ -87,7 +87,7 @@ en vez de volverse gris. Verificado con capturas en el teléfono.
 
 - `./gradlew test --tests …` **no funciona** en este proyecto Android; usar
   `:app:testDebugUnitTest --tests …`.
-- El commit `493e83c` se llama "add space between chords" pero contiene otra cosa
+- El commit `686463b` se llama "add space between chords" pero contiene otra cosa
   (apertura de `.json` y rutas de versiones). Mensajes de commit más fieles.
 - Un plan sin cerrar se pierde: cerrar el día = renombrar a `_COMPLETADO` + actualizar STATUS.
 - Las afirmaciones de privacidad hay que contrastarlas con el código, no con la intención.
@@ -107,7 +107,7 @@ hoy bloquean la publicación: política de privacidad publicada y consentimiento
    propio commit, para poder revertirlo).
 2. Revisar el avance de testers en Play Console (cuántos, cuántos días) y su feedback.
 3. **Decisión de Luis:** ¿`git push`? ¿reescribir el historial para quitar las letras
-   (`5ea0339`, `81306c0`)? Si el repo es público, mejor antes que después.
+   (`5ea0339`, `81306c0`: hashes previos a la reescritura del día 33, esos commits ya no existen)? Si el repo es público, mejor antes que después.
 
 ## Fase 1 — Privacidad y consentimiento (bloqueante)
 
@@ -145,7 +145,7 @@ Nota: la frase de consentimiento de la política (§3.3) solo es cierta cuando 1
 
 ## Progreso del día 32 (2026-11-24 → 25, sesión 1) — para retomar
 
-**Hecho y subido a `main` (`776750d`):** política publicada en Pages
+**Hecho y subido a `main` (`95bf31e`):** política publicada en Pages
 (`https://jesuzconte.github.io/guitar-songsbook/privacy.html`, workflow en dos jobs, fuente
 "GitHub Actions"); consentimiento UMP completo (ADR-027, 220/220 tests, verificado en el A50 con
 EEE simulado: formulario, rechazar, reabrir desde Ajustes, aceptar, persistencia); `CLAUDE.md`
@@ -171,7 +171,7 @@ respondido "recoge datos: Sí", "cifrado en tránsito: Sí", "no hay cuentas", "
    (tipos: ubicación aproximada, interacciones, fallos y diagnósticos, ID de dispositivo; todos
    recogidos y compartidos, obligatorios). Cotejar con las páginas "Play data disclosure" de AdMob
    y Firebase. Comparar el resumen final con la política.
-3. Decidir la reescritura del historial (letras en `5ea0339`, `81306c0`; repo público): respaldo
+3. Decidir la reescritura del historial (letras en `5ea0339`, `81306c0`: hashes previos a la reescritura del día 33, esos commits ya no existen; repo público): respaldo
    `git clone --mirror`, filter-repo, force-push solo con confirmación, pedir purga a GitHub Support.
 4. Opcional: añadir "prevención de fraude y abuso en publicidad" a §4 de la política (el formulario
    lo declara como finalidad).
@@ -191,7 +191,7 @@ que Analytics se apague/encienda en el dispositivo; la lista de tipos del formul
 
 **Hecho:** Data safety completado por Luis (export cotejado: ubicación aproximada, interacciones,
 fallos, diagnósticos, otros de rendimiento, ID de dispositivo; recogidos y compartidos, obligatorios,
-no temporales); política §4 con "fraude y abuso" (`00c8bf3`, publicado).
+no temporales); política §4 con "fraude y abuso" (`cc50b6d`, publicado).
 
 **Fase 2.1 — banner de AdMob (sin commitear, esperando visto bueno):**
 - `ads/AdUnits.kt`: debug usa la unidad de prueba de Google (antes el ID de producción estaba fijo
@@ -222,8 +222,8 @@ no temporales); política §4 con "fraude y abuso" (`00c8bf3`, publicado).
 - Sin verificar en el dispositivo: que al volver no se haga una segunda petición de anuncio
   (cubierto por tests del holder; el SDK no lo registra en release).
 
-Commits: `7d94802` (unidad de prueba en debug), `2ba990a` (holder + banner diferido), `8404d73`
-(mediciones + nota en ADR-016), `1fdcf15` (1.4.6, versionCode 13). Push hecho.
+Commits: `ddf43d2` (unidad de prueba en debug), `aded475` (holder + banner diferido), `080f38e`
+(mediciones + nota en ADR-016), `3cf32d3` (1.4.6, versionCode 13). Push hecho.
 
 ## Progreso del día 32 (sesión 3, 2026-11-26) — crash de arranque y release
 
@@ -232,10 +232,10 @@ Commits: `7d94802` (unidad de prueba en debug), `2ba990a` (holder + banner difer
 - Causa: `consentController.start()` se llamaba antes de `setContent`. UMP toca la ventana de la
   Activity desde su propio hilo y competía con `installDecor()` del hilo principal (el log muestra
   dos `DecorView` creados en el mismo milisegundo, uno en el hilo de UMP).
-- Introducido con UMP (`da12066`); **no** estaba en la 1.4.5.
+- Introducido con UMP (`67eaa67`); **no** estaba en la 1.4.5.
 - Arreglo: iniciar el consentimiento al final de `onCreate`, después de `setContent` (como el
   ejemplo de Google). Antes 2/15 arranques fallaban; después 0/40. Luis lo confirmó a mano.
-  Commit `45f1809`, push hecho. 231/231 tests en verde.
+  Commit `3632db7`, push hecho. 231/231 tests en verde.
 - Lección: la verificación de UMP de la sesión 1 no hizo suficientes arranques en frío para un
   fallo intermitente. Para cambios en `onCreate`, repetir ≥20 arranques en frío en release.
 
@@ -244,7 +244,7 @@ el ID de publicidad, no el hash del log; tardó unos minutos). Se ve "Anuncio de
 aviso `setTestDeviceIds` del log aparece igual aunque el dispositivo esté registrado en la consola;
 la prueba fiable es la etiqueta en el anuncio.
 
-**Release 1.4.6 (versionCode 13):** bundle generado desde `45f1809`, firmado con la clave de subida,
+**Release 1.4.6 (versionCode 13):** bundle generado desde `3632db7`, firmado con la clave de subida,
 subido a la prueba cerrada y enviado a revisión por Luis (2026-11-26). Única advertencia: "código
 nativo sin símbolos de depuración" (viene de las librerías; ignorada).
 

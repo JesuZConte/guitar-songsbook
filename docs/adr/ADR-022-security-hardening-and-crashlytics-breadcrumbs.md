@@ -12,7 +12,7 @@ The review was triggered by the impending Play Store launch (v1.4.1, day 13 of 1
 ## Findings
 
 ### Firebase API key in git history
-Commit `599c734` (day 11) committed the real Firebase API key inside `app/google-services.json` before the file was added to `.gitignore`. The key (`AIzaSyC…`) remained in git history permanently.
+Commit `599c734` (day 11; hash before the day-33 history rewrite) committed the real Firebase API key inside `app/google-services.json` before the file was added to `.gitignore`. The key (`AIzaSyC…`) remained in git history until 2026-12-02, when the file was purged from history and the GitHub repo recreated (see `PLAN_DIA33_COMPLETADO.md`). The key itself was not rotated, so anyone who copied it earlier still has it.
 
 Firebase API keys for Android are client-side identifiers — the same key is embedded in every APK distributed via the Play Store — so this is not a secret in the traditional sense. However, an exposed project ID combined with permissive Firebase Security Rules could allow abuse of Firebase services.
 
