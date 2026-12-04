@@ -3,7 +3,7 @@
 Single source of truth for what is built, what is pending, and what is planned.
 **Check this file at the start of every session before implementing anything.**
 
-Last verified: 2026-11-26
+Last verified: 2026-12-02
 
 ---
 
@@ -50,6 +50,8 @@ Everything in this section is verified in the codebase.
 | Play Console track | **Closed testing** — recruiting 12 testers for 14 continuous days (required before production access) |
 | Latest uploaded bundle | **1.4.6 (versionCode 13)**, built from `3632db7`, sent to review 2026-11-26 |
 | Repo `app/build.gradle.kts` | 1.4.6 (13). Next bundle = 1.4.7 (14) |
+| Review result of 1.4.6 and tester count | **Not checked since 2026-11-26** (day-34 phase 0) |
+| GitHub repo | Deleted and recreated 2026-12-02 with the rewritten history (old commit URLs → 404). Do not push from any clone made before that date. Pages is deployed by `.github/workflows/pages.yml` (Source: GitHub Actions) |
 
 ---
 
@@ -92,6 +94,7 @@ See the full checklist in [ADR-026](adr/ADR-026-license-compliance-and-scope.md)
 | Ad consent flow (Google UMP) for EEA/UK users | ✓ Implemented (ADR-027); GDPR message published in AdMob |
 | Play "Data safety" form vs. actual SDK behavior | ✓ Submitted 2026-11-25, matches the policy (answers in `PLAY_STORE_LISTING.md`) |
 | Third-party lyrics in git history | ✓ Removed 2026-12-02: history rewritten with `git filter-repo`, GitHub repo deleted and recreated (old commits 404). See [PLAN_DIA33](PLAN_DIA33_COMPLETADO.md) |
+| Real Firebase API key in git history (day 11) | ✓ Purged 2026-12-02 together with the lyrics. Key not rotated; **restriction in Google Cloud Console (package + SHA-1, Firebase APIs only) not verified** |
 | Launcher icon rights (made in Canva) | Open — written confirmation + Canva terms |
 | Lyrics can travel in JSON backups shared between users | Open — add a notice on the share action |
 
